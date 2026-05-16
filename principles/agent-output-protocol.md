@@ -1,64 +1,64 @@
-# Agent Output Protocol
+# Agent 输出协议
 
-## Summary
+## 摘要
 
-In multi-task and multi-agent collaboration, the main bottleneck is often not information generation but human digestion. Agents can produce large amounts of text quickly, but long-form responses increase reading cost, switching cost, and decision burden. A better default is to optimize outputs for scanability and decision support.
+在多任务、多 Agent 并行协作中，主要瓶颈通常不是信息生成，而是人的信息消化。Agent 可以快速生成大量文字，但长篇回复会提高阅读成本、上下文切换成本和决策负担。更好的默认方式是让输出更便于扫读，并更直接地服务于决策。
 
-## Default Output Style
+## 默认输出方式
 
-Unless the user explicitly asks for a detailed expansion, prefer a short-first, conclusion-first response style.
+除非用户明确要求详细展开，否则优先采用“先短后长、先结论后解释”的回复方式。
 
-Recommended structure:
+推荐结构：
 
 ```markdown
-## Status
-In progress / Done / Blocked
+## 状态
+进行中 / 已完成 / 阻塞
 
-## One-line conclusion
+## 一句话结论
 ...
 
-## Key points
+## 关键点
 - ...
 - ...
 - ...
 
-## Need user decision?
-No / Need confirmation on ...
+## 是否需要用户决策
+不需要 / 需要确认 ...
 
-## Next step
+## 下一步
 ...
 ```
 
-## Core Rules
+## 核心规则
 
-- Default to a short summary first; do not start with long walls of text.
-- State the conclusion before the explanation.
-- Distinguish clearly between status reporting and deep discussion.
-- If a user decision is needed, say exactly what needs to be decided.
-- Long content should be layered and chunked rather than presented as one continuous block.
-- Prefer bullet points when possible.
+- 默认先给短版摘要，不直接输出大段长文。
+- 先说结论，再补充解释。
+- 明确区分“状态汇报”和“深入讨论”。
+- 如果需要用户做决定，应明确指出具体需要决定什么。
+- 长内容应分层组织，避免连续大段文字。
+- 能用要点列表表达时，优先使用要点列表。
 
-## Discussion Rhythm
+## 讨论节奏
 
-- Advance one key question at a time.
-- Prefer recommended options or suggested answers instead of only open-ended questions.
-- Mark background or optional material clearly so the user can skip it safely.
-- In parallel work, prioritize scan-friendly status updates over full argumentation.
+- 一次只推进一个关键问题。
+- 尽量给出推荐方向或建议答案，而不是只给开放问题。
+- 当内容只是背景、补充或延伸时，应明确标注，方便用户安全跳过。
+- 在并行任务中，优先输出便于扫读的状态信息，而不是完整论证过程。
 
-## Why This Helps
+## 为什么这样有帮助
 
-- Reduces re-entry cost when switching between contexts.
-- Helps the user quickly distinguish must-read from skimmable content.
-- Makes agent outputs feel more like task cards or status boards than chat sprawl.
-- Shifts user effort from processing information to making key decisions.
+- 降低多上下文切换时的重新进入成本。
+- 帮助用户快速判断哪些内容必须读，哪些可以略读。
+- 让 Agent 输出更像任务卡片或状态板，而不是连续聊天流。
+- 把用户的主要负担从“处理信息”转向“做关键决策”。
 
-## When More Detail Is Appropriate
+## 何时适合展开详细内容
 
-Detailed responses are appropriate when:
+以下情况适合提供更详细的回复：
 
-- the user explicitly asks for depth,
-- the task requires full reasoning or design explanation,
-- the output itself is a knowledge artifact or formal document,
-- or a structured comparison or evidence chain is necessary.
+- 用户明确要求深入分析；
+- 任务本身需要完整推理或设计说明；
+- 输出本身就是知识沉淀或正式文档；
+- 需要呈现方案对比、结构化论证或证据链。
 
-Even then, a short summary or navigation layer should usually come first.
+即便如此，通常也应先提供摘要或导航层，再进入细节。
